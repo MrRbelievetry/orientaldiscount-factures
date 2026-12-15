@@ -1,6 +1,6 @@
 import * as pdfjs from './vendor/pdf.mjs';
 import {analyse,modify,outputName} from './engine.js?v=1.0.2';
-import {verifyRendering} from './preview.js?v=1.0.2';
+import {verifyRendering} from './preview.js?v=1.0.3';
 pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.mjs',import.meta.url).href;
 const $=id=>document.getElementById(id);
 let bytes=null,name='',url=null,revision=0,busy=false;
@@ -32,3 +32,4 @@ $('form').addEventListener('submit',async e=>{
 });
 $('reset').addEventListener('click',()=>{revision++;clearResult();bytes=null;name='';HTMLFormElement.prototype.reset.call($('form'));$('generate').disabled=true;$('filename').textContent='Facture OrientalDiscount au format A4 · 20 Mo maximum';$('file-status').textContent='';$('output-name').textContent='BX FA[numéro].pdf';$('file').focus();});
 window.addEventListener('pagehide',()=>{if(url)URL.revokeObjectURL(url);});
+
